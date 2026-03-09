@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cuenta regresiva 💜</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #3b0a45, #6a1b9a, #9c27b0);
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .counter {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px 25px;
+            border-radius: 15px;
+            min-width: 90px;
+        }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .heart {
+            font-size: 28px;
+            animation: beat 1.2s infinite;
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.2)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>💜 Días para ver a mi niñita 💜</h1>
+
+        <div class="counter">
+            <div class="box">
+                <div id="days" class="number">0</div>
+                <div class="label">Días</div>
+            </div>
+
+            <div class="box">
+                <div id="hours" class="number">0</div>
+                <div class="label">Horas</div>
+            </div>
+
+            <div class="box">
+                <div id="minutes" class="number">0</div>
+                <div class="label">Minutos</div>
+            </div>
+
+            <div class="box">
+                <div id="seconds" class="number">0</div>
+                <div class="label">Segundos</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const targetDate = new Date("March 28, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = hours;
+            document.getElementById("minutes").textContent = minutes;
+            document.getElementById("seconds").textContent = seconds;
+
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+    </script>
+
+</body>
+
+</html>
